@@ -1,0 +1,207 @@
+{
+  "episodeId": "ep01",
+  "compositionId": "Ep01KetukanLantaiEmpat",
+  "title": "KETUKAN LANTAI EMPAT",
+  "category": "Riddle Horror",
+  "fps": 30,
+  "voice": {
+    "name": "id-ID-GadisNeural",
+    "rate": "-5%",
+    "pitch": "-2Hz",
+    "fxMode": "none"
+  },
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "label": "Hook — Ketukan Jam 02:07 Pagi",
+      "narration": "Jam dua lewat tujuh pagi. Gerimis tipis turun di luar kamar kosku di lantai empat. Gedung sudah sunyi total, hanya detak jam dinding yang terdengar. Tiba-tiba... kaca jendelaku diketuk tiga kali. Pelan, tapi jelas.",
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "ambient_dark.mp3", "delaySec": 0, "volume": 0.24, "loop": true },
+        { "file": "rain_night.mp3", "delaySec": 0, "volume": 0.18, "loop": true },
+        { "file": "knock.mp3", "delaySec": 14.8, "volume": 0.92, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Jam dua lewat tujuh.", "highlights": ["dua"], "startSec": 0.0, "endSec": 2.2 },
+        { "text": "Gerimis tipis turun", "highlights": [], "startSec": 3.05, "endSec": 4.95 },
+        { "text": "di kos lantai empat.", "highlights": ["empat."], "startSec": 4.95, "endSec": 6.8 },
+        { "text": "Gedung sudah sunyi total,", "highlights": ["sunyi"], "startSec": 7.45, "endSec": 9.2 },
+        { "text": "hanya detak jam dinding.", "highlights": [], "startSec": 9.6, "endSec": 11.75 },
+        { "text": "Tiba-tiba...", "highlights": ["Tiba-tiba..."], "startSec": 12.5, "endSec": 13.7 },
+        { "text": "kaca jendelaku", "highlights": [], "startSec": 14.0, "endSec": 15.0 },
+        { "text": "diketuk tiga kali.", "highlights": ["diketuk", "tiga"], "startSec": 15.0, "endSec": 16.45 },
+        { "text": "Pelan, tapi jelas.", "highlights": ["jelas."], "startSec": 17.0, "endSec": 19.2 }
+      ]
+    },
+    {
+      "id": "scene-02-rules",
+      "label": "Flashback — Aturan Aneh Ibu Kos",
+      "narration": "Tubuhku langsung kaku. Aku teringat pesan aneh ibu kos saat aku pindah ke kamar empat ratus tiga. Katanya, kalau lewat jam dua malam jendela diketuk, jangan pernah buka tirai... dan biarkan lampu tetap menyala sampai subuh. Dulu aku cuma tertawa mengira itu sekadar mitos.",
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "ambient_dark.mp3", "delaySec": 0, "volume": 0.22, "loop": true },
+        { "file": "rain_night.mp3", "delaySec": 0, "volume": 0.14, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Tubuhku langsung kaku.", "highlights": ["kaku."], "startSec": 0.75, "endSec": 2.3 },
+        { "text": "Aku teringat pesan aneh", "highlights": ["aneh"], "startSec": 3.0, "endSec": 5.0 },
+        { "text": "ibu kos kamar 403.", "highlights": ["403."], "startSec": 5.0, "endSec": 7.0 },
+        { "text": "Kalau lewat jam dua", "highlights": ["dua"], "startSec": 7.65, "endSec": 9.65 },
+        { "text": "malam jendela diketuk,", "highlights": ["diketuk,"], "startSec": 9.65, "endSec": 11.4 },
+        { "text": "jangan pernah buka tirai...", "highlights": ["jangan", "tirai..."], "startSec": 11.7, "endSec": 13.3 },
+        { "text": "biarkan lampu tetap menyala.", "highlights": ["lampu", "menyala."], "startSec": 13.75, "endSec": 16.45 },
+        { "text": "Dulu aku cuma tertawa,", "highlights": [], "startSec": 17.05, "endSec": 18.6 },
+        { "text": "mengira itu sekadar mitos.", "highlights": ["mitos."], "startSec": 18.85, "endSec": 20.6 }
+      ]
+    },
+    {
+      "id": "scene-03-knock-phone",
+      "label": "Ketukan Kedua & Pesan Masuk",
+      "narration": "Tapi malam ini, ketukan itu datang lagi. Lebih keras, lebih teratur. Aku baru sadar satu hal mengerikan: kamar lantai empat ini tidak punya balkon, dan tak ada pohon tinggi di luar sana. Tepat saat itu, layar ponselku menyala. Pesan masuk dari kamar sebelah.",
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "ambient_dark.mp3", "delaySec": 0, "volume": 0.22, "loop": true },
+        { "file": "knock.mp3", "delaySec": 1.8, "volume": 0.94, "loop": false },
+        { "file": "heartbeat.mp3", "delaySec": 7.0, "volume": 0.5, "loop": true },
+        { "file": "phone_buzz.mp3", "delaySec": 16.0, "volume": 0.88, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Ketukan itu datang lagi.", "highlights": ["Ketukan", "lagi."], "startSec": 0.5, "endSec": 3.5 },
+        { "text": "Lebih keras, lebih teratur.", "highlights": ["keras,"], "startSec": 4.05, "endSec": 6.4 },
+        { "text": "Aku sadar hal mengerikan:", "highlights": ["mengerikan:"], "startSec": 7.1, "endSec": 9.1 },
+        { "text": "lantai empat tanpa balkon,", "highlights": ["tanpa", "balkon,"], "startSec": 9.7, "endSec": 12.05 },
+        { "text": "tak ada pohon tinggi.", "highlights": ["tak"], "startSec": 12.35, "endSec": 14.35 },
+        { "text": "Tepat saat itu,", "highlights": [], "startSec": 14.95, "endSec": 16.05 },
+        { "text": "layar ponselku menyala.", "highlights": ["menyala."], "startSec": 16.35, "endSec": 18.0 },
+        { "text": "Pesan dari kamar sebelah.", "highlights": ["sebelah."], "startSec": 18.6, "endSec": 20.4 }
+      ]
+    },
+    {
+      "id": "scene-04-chat-door",
+      "label": "Chat Tetangga & Pintu Terkunci",
+      "narration": "Pesannya membuat napasku terhenti. Mas, jangan keluar kamar. Barusan aku ke lorong... pintu kamarmu terbuka sedikit. Aku langsung menoleh ke pintu. Grendel besinya masih rapat, kuncinya masih menggantung dari dalam. Tidak mungkin pintu itu terbuka.",
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "heartbeat.mp3", "delaySec": 0, "volume": 0.54, "loop": true },
+        { "file": "door_creak.mp3", "delaySec": 7.1, "volume": 0.65, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Napasku seketika terhenti.", "highlights": ["terhenti."], "startSec": 0.4, "endSec": 2.55 },
+        { "text": "\"Mas, jangan keluar kamar.\"", "highlights": ["jangan"], "startSec": 3.1, "endSec": 5.1 },
+        { "text": "\"Barusan aku ke lorong...\"", "highlights": [], "startSec": 5.55, "endSec": 6.85 },
+        { "text": "\"pintu kamarmu terbuka sedikit.\"", "highlights": ["terbuka"], "startSec": 7.15, "endSec": 8.9 },
+        { "text": "Aku menoleh ke pintu.", "highlights": ["pintu."], "startSec": 9.4, "endSec": 11.0 },
+        { "text": "Grendel besinya masih rapat,", "highlights": ["rapat,"], "startSec": 11.5, "endSec": 13.2 },
+        { "text": "kuncinya masih di dalam.", "highlights": [], "startSec": 13.5, "endSec": 15.35 },
+        { "text": "Tidak mungkin terbuka.", "highlights": ["Tidak", "terbuka."], "startSec": 15.85, "endSec": 17.6 }
+      ]
+    },
+    {
+      "id": "scene-05-lights-out",
+      "label": "Mematikan Lampu & Menyibak Tirai",
+      "narration": "Pikiranku kacau. Rasa penasaran mengalahkan pesan ibu kos. Kalau lampu kumatikan, siapa pun di luar takkan bisa melihatku. Dengan jantung berdebar, aku menekan sakelar sampai kamar gelap gulita... lalu menyibak tirai jendela pelan.",
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "ambient_dark.mp3", "delaySec": 0, "volume": 0.2, "loop": true },
+        { "file": "heartbeat.mp3", "delaySec": 5.2, "volume": 0.62, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Pikiranku kacau.", "highlights": ["kacau."], "startSec": 0.38, "endSec": 1.8 },
+        { "text": "Penasaran mengalahkan pesan itu.", "highlights": ["Penasaran"], "startSec": 2.3, "endSec": 4.9 },
+        { "text": "Kalau lampu kumatikan,", "highlights": ["kumatikan,"], "startSec": 5.35, "endSec": 7.15 },
+        { "text": "mereka takkan melihatku.", "highlights": ["melihatku."], "startSec": 7.15, "endSec": 9.05 },
+        { "text": "Dengan jantung berdebar,", "highlights": ["berdebar,"], "startSec": 9.6, "endSec": 11.1 },
+        { "text": "sakelar kutekan, kamar gelap.", "highlights": ["gelap."], "startSec": 11.35, "endSec": 14.0 },
+        { "text": "Kusibak tirai jendela pelan.", "highlights": ["tirai"], "startSec": 14.5, "endSec": 16.6 }
+      ]
+    },
+    {
+      "id": "scene-06-shadow-face",
+      "label": "Escalation — Wajah di Balik Kaca",
+      "narration": "Kaca jendela dingin dan penuh embun. Awalnya hanya langit malam. Sedetik kemudian, muncul siluet wajah pucat bermata cekung... tersenyum lebar menatapku. Perlahan, jari kurusnya terangkat dan mulai menggores embun di kaca.",
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 10,
+      "transitionAfterFrames": 0,
+      "sfx": [
+        { "file": "heartbeat.mp3", "delaySec": 0, "volume": 0.68, "loop": true },
+        { "file": "rain_night.mp3", "delaySec": 0, "volume": 0.16, "loop": true },
+        { "file": "riser.mp3", "delaySec": 11.4, "volume": 0.78, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Kaca dingin penuh embun.", "highlights": ["embun."], "startSec": 0.55, "endSec": 3.1 },
+        { "text": "Awalnya hanya langit malam.", "highlights": [], "startSec": 3.6, "endSec": 5.15 },
+        { "text": "Sedetik kemudian,", "highlights": [], "startSec": 5.65, "endSec": 6.8 },
+        { "text": "siluet wajah pucat cekung...", "highlights": ["wajah", "pucat"], "startSec": 7.15, "endSec": 9.85 },
+        { "text": "tersenyum lebar menatapku.", "highlights": ["tersenyum", "lebar"], "startSec": 10.2, "endSec": 11.85 },
+        { "text": "Perlahan,", "highlights": [], "startSec": 12.45, "endSec": 13.25 },
+        { "text": "jari kurusnya terangkat", "highlights": ["kurusnya"], "startSec": 13.45, "endSec": 15.2 },
+        { "text": "menggores embun di kaca.", "highlights": ["menggores"], "startSec": 15.2, "endSec": 17.3 }
+      ]
+    },
+    {
+      "id": "scene-07-climax",
+      "label": "Klimaks — Jangan Menoleh (Twist)",
+      "narration": "Tulisannya berbunyi: JANGAN MENOLEH. Seketika darahku membeku. Bukan cuma karena kalimatnya... melainkan karena tulisan itu terbaca rapi dari dalam, tidak terbalik sama sekali. Artinya, yang menulis tidak berada di luar. Wajah tersenyum di kaca... hanyalah pantulan seseorang tepat di belakangku.",
+      "cameraMode": "climax-shake",
+      "deadSilenceFrames": 15,
+      "tailPaddingFrames": 20,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "horror_boom.mp3", "delaySec": 2.3, "volume": 0.94, "loop": false },
+        { "file": "ambient_dark.mp3", "delaySec": 3.0, "volume": 0.24, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Tulisannya berbunyi:", "highlights": [], "startSec": 0.5, "endSec": 1.75 },
+        { "text": "\"JANGAN MENOLEH\".", "highlights": ["\"JANGAN", "MENOLEH\"."], "startSec": 2.35, "endSec": 3.75 },
+        { "text": "Seketika,", "highlights": [], "startSec": 4.25, "endSec": 5.1 },
+        { "text": "darahku membeku.", "highlights": ["darahku", "membeku."], "startSec": 5.3, "endSec": 6.45 },
+        { "text": "Bukan cuma kalimatnya,", "highlights": [], "startSec": 6.8, "endSec": 8.8 },
+        { "text": "tulisan itu terbaca rapi,", "highlights": ["rapi,"], "startSec": 9.15, "endSec": 12.55 },
+        { "text": "tidak terbalik sama sekali.", "highlights": ["tidak", "terbalik"], "startSec": 12.95, "endSec": 14.65 },
+        { "text": "Artinya,", "highlights": [], "startSec": 15.1, "endSec": 16.05 },
+        { "text": "yang menulis bukan di luar.", "highlights": ["bukan", "luar."], "startSec": 16.5, "endSec": 18.95 },
+        { "text": "Wajah tersenyum di kaca...", "highlights": ["tersenyum"], "startSec": 19.45, "endSec": 21.85 },
+        { "text": "pantulan tepat di belakangku.", "highlights": ["pantulan", "belakangku."], "startSec": 21.85, "endSec": 24.65 }
+      ]
+    },
+    {
+      "id": "scene-08-cta",
+      "label": "Penutup — Napas Dingin & Riddle CTA",
+      "narration": "Tepat saat kusadari itu... napas sedingin es menyentuh tengkukku. Ingat aturan ibu kos di awal tadi? Menurutmu, siapa yang mengetuk jendela... dan kenapa pintu terlihat terbuka dari lorong? Tulis teorimu di komentar... sebelum sesuatu di belakangmu ikut membaca.",
+      "cameraMode": "slow-zoom-out",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 30,
+      "transitionAfterFrames": 0,
+      "sfx": [
+        { "file": "ambient_dark.mp3", "delaySec": 0, "volume": 0.22, "loop": true },
+        { "file": "door_creak.mp3", "delaySec": 2.8, "volume": 0.42, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Tepat saat kusadari itu,", "highlights": [], "startSec": 0.45, "endSec": 2.5 },
+        { "text": "napas sedingin es", "highlights": ["dingin"], "startSec": 2.85, "endSec": 4.35 },
+        { "text": "menyentuh tengkukku.", "highlights": ["tengkukku."], "startSec": 4.35, "endSec": 5.7 },
+        { "text": "Ingat aturan ibu kos tadi?", "highlights": ["aturan"], "startSec": 6.45, "endSec": 8.65 },
+        { "text": "Siapa yang mengetuk jendela,", "highlights": ["mengetuk"], "startSec": 9.35, "endSec": 11.85 },
+        { "text": "kenapa pintu terlihat terbuka?", "highlights": ["terbuka?"], "startSec": 12.25, "endSec": 15.4 },
+        { "text": "Tulis teorimu di komentar,", "highlights": ["komentar,"], "startSec": 16.1, "endSec": 18.3 },
+        { "text": "sebelum sesuatu ikut membaca.", "highlights": ["sesuatu", "membaca."], "startSec": 18.3, "endSec": 20.95 }
+      ]
+    }
+  ]
+}

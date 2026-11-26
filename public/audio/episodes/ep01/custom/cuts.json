@@ -1,0 +1,10 @@
+[
+  { "id": "scene-01-hook", "start": 0.0, "end": 19.65 },
+  { "id": "scene-02-rules", "start": 19.65, "end": 40.55 },
+  { "id": "scene-03-knock-phone", "start": 40.55, "end": 61.2 },
+  { "id": "scene-04-chat-door", "start": 61.2, "end": 78.98 },
+  { "id": "scene-05-lights-out", "start": 78.98, "end": 95.85 },
+  { "id": "scene-06-shadow-face", "start": 95.85, "end": 113.38 },
+  { "id": "scene-07-climax", "start": 113.38, "end": 138.28 },
+  { "id": "scene-08-cta", "start": 138.28, "end": 159.36 }
+]

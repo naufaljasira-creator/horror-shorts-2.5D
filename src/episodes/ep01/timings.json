@@ -1,0 +1,98 @@
+{
+  "episodeId": "ep01",
+  "compositionId": "Ep01KetukanLantaiEmpat",
+  "audioSource": "custom-full",
+  "fps": 30,
+  "totalDurationInFrames": 4843,
+  "totalDurationSeconds": 161.433,
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "audioFile": "audio/episodes/ep01/scene-01-hook.mp3",
+      "audioDurationSeconds": 19.65,
+      "audioDurationFrames": 590,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "startFrame": 0,
+      "durationInFrames": 605,
+      "transitionAfterFrames": 15
+    },
+    {
+      "id": "scene-02-rules",
+      "audioFile": "audio/episodes/ep01/scene-02-rules.mp3",
+      "audioDurationSeconds": 20.9,
+      "audioDurationFrames": 627,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "startFrame": 590,
+      "durationInFrames": 642,
+      "transitionAfterFrames": 15
+    },
+    {
+      "id": "scene-03-knock-phone",
+      "audioFile": "audio/episodes/ep01/scene-03-knock-phone.mp3",
+      "audioDurationSeconds": 20.65,
+      "audioDurationFrames": 620,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "startFrame": 1217,
+      "durationInFrames": 635,
+      "transitionAfterFrames": 15
+    },
+    {
+      "id": "scene-04-chat-door",
+      "audioFile": "audio/episodes/ep01/scene-04-chat-door.mp3",
+      "audioDurationSeconds": 17.78,
+      "audioDurationFrames": 534,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "startFrame": 1837,
+      "durationInFrames": 549,
+      "transitionAfterFrames": 15
+    },
+    {
+      "id": "scene-05-lights-out",
+      "audioFile": "audio/episodes/ep01/scene-05-lights-out.mp3",
+      "audioDurationSeconds": 16.87,
+      "audioDurationFrames": 507,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "startFrame": 2371,
+      "durationInFrames": 522,
+      "transitionAfterFrames": 15
+    },
+    {
+      "id": "scene-06-shadow-face",
+      "audioFile": "audio/episodes/ep01/scene-06-shadow-face.mp3",
+      "audioDurationSeconds": 17.53,
+      "audioDurationFrames": 526,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 10,
+      "startFrame": 2878,
+      "durationInFrames": 536,
+      "transitionAfterFrames": 0
+    },
+    {
+      "id": "scene-07-climax",
+      "audioFile": "audio/episodes/ep01/scene-07-climax.mp3",
+      "audioDurationSeconds": 24.9,
+      "audioDurationFrames": 747,
+      "deadSilenceFrames": 15,
+      "tailPaddingFrames": 20,
+      "startFrame": 3414,
+      "durationInFrames": 782,
+      "transitionAfterFrames": 15
+    },
+    {
+      "id": "scene-08-cta",
+      "audioFile": "audio/episodes/ep01/scene-08-cta.mp3",
+      "audioDurationSeconds": 21.06,
+      "audioDurationFrames": 632,
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 30,
+      "startFrame": 4181,
+      "durationInFrames": 662,
+      "transitionAfterFrames": 0
+    }
+  ]
+}
