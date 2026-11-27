@@ -1,7 +1,7 @@
 import React from "react";
 import { noise2D } from "@remotion/noise";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, SHADOWS } from "../../design/theme";
+import { COLORS } from "../../design/theme";
 
 export type FogOverlayProps = {
   readonly opacity?: number;
@@ -58,20 +58,14 @@ export const FogOverlay: React.FC<FogOverlayProps> = ({
           </linearGradient>
         </defs>
 
-        <g
-          transform={`translate(${drift1X.toFixed(2)}, ${bob1Y.toFixed(2)})`}
-          style={{ filter: SHADOWS.paperCut }}
-        >
+        <g transform={`translate(${drift1X.toFixed(2)}, ${bob1Y.toFixed(2)})`}>
           <path
             d="M-320 1320 Q-120 1245 85 1300 Q310 1210 545 1292 Q780 1220 1020 1295 Q1230 1255 1440 1315 L1440 1760 L-320 1760 Z"
             fill="url(#fogRibbonBack)"
           />
         </g>
 
-        <g
-          transform={`translate(${drift2X.toFixed(2)}, ${bob2Y.toFixed(2)})`}
-          style={{ filter: SHADOWS.paperCut }}
-        >
+        <g transform={`translate(${drift2X.toFixed(2)}, ${bob2Y.toFixed(2)})`}>
           <path
             d="M-360 1480 Q-110 1410 140 1470 Q380 1385 630 1455 Q890 1390 1160 1465 L1460 1490 L1460 1960 L-360 1960 Z"
             fill="url(#fogRibbonFront)"

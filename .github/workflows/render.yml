@@ -8,12 +8,20 @@ on:
         required: true
         default: "Ep01KetukanLantaiEmpat"
         type: string
+      resolution:
+        description: "Output video resolution"
+        required: true
+        default: "1080p"
+        type: choice
+        options:
+          - "1080p"
+          - "720p"
 
 jobs:
   render:
-    name: Render ${{ inputs.composition_id }} (1080x1920 30fps)
+    name: Render ${{ inputs.composition_id }} (${{ inputs.resolution }} 30fps)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
@@ -31,14 +39,23 @@ jobs:
       - name: Ensure Remotion Headless Browser
         run: npx remotion browser ensure
 
-      - name: Render MP4 video (1080x1920 H.264)
+      - name: Render MP4 video (${{ inputs.resolution }} H.264)
         run: |
           mkdir -p out
-          npx remotion render src/index.ts "${{ inputs.composition_id }}" out/video.mp4 --codec=h264
+          SCALE_FLAG=""
+          if [ "${{ inputs.resolution }}" = "720p" ]; then
+            SCALE_FLAG="--scale=0.6666666666666666"
+          fi
+          npx remotion render src/index.ts "${{ inputs.composition_id }}" out/video.mp4 \
+            --codec=h264 \
+            --concurrency=4 \
+            --crf=22 \
+            --jpeg-quality=85 \
+            $SCALE_FLAG
 
       - name: Upload rendered video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.composition_id }}-mp4
+          name: ${{ inputs.composition_id }}-${{ inputs.resolution }}-mp4
           path: out/video.mp4
           retention-days: 14

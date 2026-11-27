@@ -1,7 +1,7 @@
 import React from "react";
 import { noise2D } from "@remotion/noise";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, EASINGS, PARALLAX, SHADOWS } from "../../design/theme";
+import { COLORS, EASINGS, PARALLAX } from "../../design/theme";
 
 export type CameraMode =
   | "slow-zoom-in"
@@ -160,7 +160,6 @@ export const PaperCutStage: React.FC<PaperCutStageProps> = ({
           style={{
             transform: layerTransform(PARALLAX.sky, 1.04, -180),
             transformOrigin: "center center",
-            willChange: "transform",
           }}
         >
           {sky}
@@ -173,8 +172,6 @@ export const PaperCutStage: React.FC<PaperCutStageProps> = ({
           style={{
             transform: layerTransform(PARALLAX.bg, 1.07, -100),
             transformOrigin: "center center",
-            filter: SHADOWS.paperCut,
-            willChange: "transform",
           }}
         >
           {bg}
@@ -187,8 +184,6 @@ export const PaperCutStage: React.FC<PaperCutStageProps> = ({
           style={{
             transform: layerTransform(PARALLAX.mid, 1.09, -40),
             transformOrigin: "center center",
-            filter: SHADOWS.paperCut,
-            willChange: "transform",
           }}
         >
           {mid}
@@ -201,8 +196,6 @@ export const PaperCutStage: React.FC<PaperCutStageProps> = ({
           style={{
             transform: layerTransform(PARALLAX.fg, 1.12, 20),
             transformOrigin: "center center",
-            filter: SHADOWS.paperCutDeep,
-            willChange: "transform",
           }}
         >
           {fg}

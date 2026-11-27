@@ -104,10 +104,7 @@ export const NightSkyLayer: React.FC<NightSkyLayerProps> = ({
         </g>
 
         {/* Distant Paper-Cut Cloud Band 1 */}
-        <g
-          transform={`translate(${cloudDriftBack.toFixed(2)}, 0)`}
-          style={{ filter: SHADOWS.paperCut }}
-        >
+        <g transform={`translate(${cloudDriftBack.toFixed(2)}, 0)`}>
           <path
             d="M-180 540 Q-40 480 90 520 Q230 440 390 495 Q560 445 710 510 Q890 465 1060 515 Q1210 490 1320 540 L1320 690 L-180 690 Z"
             fill="#1B2230"
@@ -116,10 +113,7 @@ export const NightSkyLayer: React.FC<NightSkyLayerProps> = ({
         </g>
 
         {/* Closer Paper-Cut Cloud Band 2 passing near moon */}
-        <g
-          transform={`translate(${cloudDriftFront.toFixed(2)}, 0)`}
-          style={{ filter: SHADOWS.paperCut }}
-        >
+        <g transform={`translate(${cloudDriftFront.toFixed(2)}, 0)`}>
           <path
             d="M-240 430 Q-60 395 110 425 Q260 365 440 412 Q590 385 740 422 Q895 370 1070 418 L1280 445 L1280 510 Q1060 480 860 505 Q640 475 430 502 Q180 475 -240 508 Z"
             fill={COLORS.layerBg}

@@ -105,13 +105,13 @@ export const WindowCurtainLayer: React.FC<WindowCurtainLayerProps> = ({
         </g>
 
         {/* Window Wooden Mullions (Cross Bars) */}
-        <g style={{ filter: SHADOWS.paperCut }}>
+        <g>
           <rect x="528" y="280" width="24" height="1100" fill="#10141C" />
           <rect x="125" y="810" width="830" height="24" fill="#10141C" />
         </g>
 
         {/* Outer Bedroom Wall + Recessed Paper-Cut Window Frame */}
-        <g style={{ filter: SHADOWS.paperCutDeep }}>
+        <g>
           {/* Solid wall with window cutout (evenodd) */}
           <path
             fillRule="evenodd"
@@ -130,7 +130,7 @@ export const WindowCurtainLayer: React.FC<WindowCurtainLayerProps> = ({
         </g>
 
         {/* Curtain Rail / Rod */}
-        <g style={{ filter: SHADOWS.paperCut }}>
+        <g>
           <rect x="52" y="228" width="976" height="20" rx="10" fill="#0B0E14" />
           <circle cx="54" cy="238" r="18" fill="#151A22" />
           <circle cx="1026" cy="238" r="18" fill="#151A22" />
@@ -139,7 +139,7 @@ export const WindowCurtainLayer: React.FC<WindowCurtainLayerProps> = ({
         {/* Left Two-Layer Paper-Cut Curtain */}
         <g
           transform={`translate(${leftSlideX.toFixed(2)}, 0)`}
-          style={{ filter: SHADOWS.paperCutDeep }}
+          style={{ filter: SHADOWS.paperCut }}
         >
           {/* Back Fold Layer */}
           <g transform={`translate(75, 0) scale(${foldScaleX.toFixed(4)}, 1) translate(-75, 0)`}>
@@ -169,7 +169,7 @@ export const WindowCurtainLayer: React.FC<WindowCurtainLayerProps> = ({
         {/* Right Two-Layer Paper-Cut Curtain */}
         <g
           transform={`translate(${rightSlideX.toFixed(2)}, 0)`}
-          style={{ filter: SHADOWS.paperCutDeep }}
+          style={{ filter: SHADOWS.paperCut }}
         >
           <g transform={`translate(1005, 0) scale(${foldScaleX.toFixed(4)}, 1) translate(-1005, 0)`}>
             <path
