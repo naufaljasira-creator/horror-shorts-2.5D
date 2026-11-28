@@ -6,6 +6,8 @@ import { Ep01KetukanLantaiEmpat } from "./episodes/ep01/Ep01KetukanLantaiEmpat";
 import ep01Timings from "./episodes/ep01/timings.json";
 import { Ep02PenumpangGerbongTerakhir } from "./episodes/ep02/Ep02PenumpangGerbongTerakhir";
 import ep02Timings from "./episodes/ep02/timings.json";
+import { Ep03RekamanCctvShiftMalam } from "./episodes/ep03/Ep03RekamanCctvShiftMalam";
+import ep03Timings from "./episodes/ep03/timings.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -23,6 +25,14 @@ export const RemotionRoot: React.FC = () => {
           id="Ep02PenumpangGerbongTerakhir"
           component={Ep02PenumpangGerbongTerakhir}
           durationInFrames={ep02Timings.totalDurationInFrames}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+        />
+        <Composition
+          id="Ep03RekamanCctvShiftMalam"
+          component={Ep03RekamanCctvShiftMalam}
+          durationInFrames={ep03Timings.totalDurationInFrames}
           fps={VIDEO_CONFIG.fps}
           width={VIDEO_CONFIG.width}
           height={VIDEO_CONFIG.height}
@@ -54,6 +64,19 @@ export const RemotionRoot: React.FC = () => {
             titleLine1: "GERBONG",
             titleLine2: "TERAKHIR",
             teaserLine: "Gerbong 8 harusnya dikunci dari sore...",
+          }}
+        />
+        <Still
+          id="Ep03Thumbnail"
+          component={EpisodeThumbnail}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+          defaultProps={{
+            episode: "ep03",
+            badge: "CREEPYPASTA • EP. 03",
+            titleLine1: "REKAMAN CCTV",
+            titleLine2: "SHIFT MALAM",
+            teaserLine: "Siapa yang merekam dari belakang?",
           }}
         />
       </Folder>

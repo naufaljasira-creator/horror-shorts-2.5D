@@ -1,0 +1,12 @@
+{
+  "episodeId": "ep03",
+  "compositionId": "Ep03RekamanCctvShiftMalam",
+  "title": "REKAMAN CCTV SHIFT MALAM",
+  "category": "Creepypasta \u2022 Riddle Horror",
+  "fps": 30,
+  "coldOpen": {
+    "warningLabel": "PERINGATAN SHIFT MALAM",
+    "hookLine": "Kalau CCTV menampilkan dirimu di kasir... jangan pernah menoleh.",
+    "subHint": "Cek dulu apakah kameranya masih menyala..."
+  }
+}

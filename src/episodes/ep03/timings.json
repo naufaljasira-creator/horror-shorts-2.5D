@@ -1,0 +1,25 @@
+{
+  "episodeId": "ep03",
+  "compositionId": "Ep03RekamanCctvShiftMalam",
+  "audioSource": "custom-full",
+  "fps": 30,
+  "coldOpenFrames": 60,
+  "deadSilenceFrames": 15,
+  "climaxSplitSec": 98.91,
+  "part1": {
+    "audioFile": "audio/episodes/ep03/narration_part1.mp3",
+    "startFrame": 60,
+    "durationSeconds": 98.91,
+    "durationInFrames": 2967
+  },
+  "deadSilenceStartFrame": 3027,
+  "part2": {
+    "audioFile": "audio/episodes/ep03/narration_part2.mp3",
+    "startFrame": 3042,
+    "durationSeconds": 38.86,
+    "durationInFrames": 1166
+  },
+  "outroTailFrames": 30,
+  "totalDurationInFrames": 4238,
+  "totalDurationSeconds": 141.267
+}

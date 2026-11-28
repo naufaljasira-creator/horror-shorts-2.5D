@@ -6,9 +6,10 @@ on:
       composition_id:
         description: "Remotion Composition ID to render"
         required: true
-        default: "Ep02PenumpangGerbongTerakhir"
+        default: "Ep03RekamanCctvShiftMalam"
         type: choice
         options:
+          - "Ep03RekamanCctvShiftMalam"
           - "Ep02PenumpangGerbongTerakhir"
           - "Ep01KetukanLantaiEmpat"
       resolution:
