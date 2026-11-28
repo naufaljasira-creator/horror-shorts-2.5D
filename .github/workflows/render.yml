@@ -6,8 +6,11 @@ on:
       composition_id:
         description: "Remotion Composition ID to render"
         required: true
-        default: "Ep01KetukanLantaiEmpat"
-        type: string
+        default: "Ep02PenumpangGerbongTerakhir"
+        type: choice
+        options:
+          - "Ep02PenumpangGerbongTerakhir"
+          - "Ep01KetukanLantaiEmpat"
       resolution:
         description: "Output video resolution"
         required: true

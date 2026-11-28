@@ -13,6 +13,9 @@ export type AtmosphereOverlayProps = {
   readonly flashMaxOpacity?: number;
   readonly darknessOpacity?: number;
   readonly crimsonPulse?: number;
+  /** Optional lightweight horror chromatic/scanline glitch burst (zero blur) */
+  readonly glitchAtFrame?: number;
+  readonly glitchDuration?: number;
 };
 
 /**
@@ -31,6 +34,8 @@ export const AtmosphereOverlay: React.FC<AtmosphereOverlayProps> = ({
   flashMaxOpacity = 0.78,
   darknessOpacity = 0,
   crimsonPulse = 0,
+  glitchAtFrame,
+  glitchDuration = 14,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -66,6 +71,15 @@ export const AtmosphereOverlay: React.FC<AtmosphereOverlayProps> = ({
     crimsonPulse > 0
       ? crimsonPulse * (0.65 + 0.35 * Math.sin(t * 4.5))
       : 0;
+
+  // Lightweight horizontal chromatic tear glitch burst (zero blur filters)
+  const inGlitch =
+    typeof glitchAtFrame === "number" &&
+    frame >= glitchAtFrame &&
+    frame < glitchAtFrame + glitchDuration;
+  const glitchLocal = inGlitch ? frame - (glitchAtFrame ?? 0) : 0;
+  const glitchShiftA = ((glitchLocal * 37) % 28) - 14;
+  const glitchShiftB = ((glitchLocal * 53) % 34) - 17;
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
@@ -143,6 +157,43 @@ export const AtmosphereOverlay: React.FC<AtmosphereOverlayProps> = ({
             opacity: darknessOpacity,
           }}
         />
+      )}
+
+      {/* Lightweight horror chromatic scanline glitch burst */}
+      {inGlitch && (
+        <AbsoluteFill style={{ pointerEvents: "none" }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 380 + ((glitchLocal * 130) % 720),
+              height: 18,
+              backgroundColor: "rgba(220, 38, 38, 0.32)",
+              transform: `translate3d(${glitchShiftA}px, 0, 0)`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 640 + ((glitchLocal * 97) % 620),
+              height: 10,
+              backgroundColor: "rgba(56, 189, 248, 0.24)",
+              transform: `translate3d(${glitchShiftB}px, 0, 0)`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              opacity: 0.14,
+              background:
+                "repeating-linear-gradient(0deg, rgba(0,0,0,0.45) 0px, rgba(0,0,0,0.45) 2px, transparent 2px, transparent 6px)",
+            }}
+          />
+        </AbsoluteFill>
       )}
 
       {/* Brief shock flash */}

@@ -69,10 +69,10 @@ export const TYPOGRAPHY = {
 } as const;
 
 export const PARALLAX = {
-  sky: 0.1,
-  bg: 0.25,
-  mid: 0.5,
-  fg: 1.0,
+  sky: 0.08,
+  bg: 0.28,
+  mid: 0.62,
+  fg: 1.35,
   overlay: 1.0,
 } as const;
 

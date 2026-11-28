@@ -1,20 +1,62 @@
 import "./index.css";
-import { Composition } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { EpisodeThumbnail } from "./components/core/EpisodeThumbnail";
 import { VIDEO_CONFIG } from "./design/theme";
 import { Ep01KetukanLantaiEmpat } from "./episodes/ep01/Ep01KetukanLantaiEmpat";
 import ep01Timings from "./episodes/ep01/timings.json";
+import { Ep02PenumpangGerbongTerakhir } from "./episodes/ep02/Ep02PenumpangGerbongTerakhir";
+import ep02Timings from "./episodes/ep02/timings.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="Ep01KetukanLantaiEmpat"
-        component={Ep01KetukanLantaiEmpat}
-        durationInFrames={ep01Timings.totalDurationInFrames}
-        fps={VIDEO_CONFIG.fps}
-        width={VIDEO_CONFIG.width}
-        height={VIDEO_CONFIG.height}
-      />
+      <Folder name="Episodes">
+        <Composition
+          id="Ep01KetukanLantaiEmpat"
+          component={Ep01KetukanLantaiEmpat}
+          durationInFrames={ep01Timings.totalDurationInFrames}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+        />
+        <Composition
+          id="Ep02PenumpangGerbongTerakhir"
+          component={Ep02PenumpangGerbongTerakhir}
+          durationInFrames={ep02Timings.totalDurationInFrames}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+        />
+      </Folder>
+
+      <Folder name="Thumbnails">
+        <Still
+          id="Ep01Thumbnail"
+          component={EpisodeThumbnail}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+          defaultProps={{
+            episode: "ep01",
+            badge: "RIDDLE HORROR • EP. 01",
+            titleLine1: "KETUKAN",
+            titleLine2: "LANTAI EMPAT",
+            teaserLine: "Kenapa tulisannya tidak terbalik?",
+          }}
+        />
+        <Still
+          id="Ep02Thumbnail"
+          component={EpisodeThumbnail}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+          defaultProps={{
+            episode: "ep02",
+            badge: "URBAN LEGEND • EP. 02",
+            titleLine1: "GERBONG",
+            titleLine2: "TERAKHIR",
+            teaserLine: "Gerbong 8 harusnya dikunci dari sore...",
+          }}
+        />
+      </Folder>
     </>
   );
 };

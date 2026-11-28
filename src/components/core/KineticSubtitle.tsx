@@ -17,6 +17,8 @@ export type KineticSubtitleProps = {
   readonly durationInFrames: number;
   readonly position?: "bottom" | "center";
   readonly fontSize?: number;
+  /** Enable active word-by-word emphasis glow across each chunk */
+  readonly wordPop?: boolean;
 };
 
 type TimedChunk = SubtitleChunk & {
@@ -33,6 +35,7 @@ export const KineticSubtitle: React.FC<KineticSubtitleProps> = ({
   durationInFrames,
   position = "bottom",
   fontSize = TYPOGRAPHY.subtitleSizeDefault,
+  wordPop = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -40,7 +43,6 @@ export const KineticSubtitle: React.FC<KineticSubtitleProps> = ({
   const timedChunks = useMemo<TimedChunk[]>(() => {
     if (chunks.length === 0) return [];
 
-    // If chunks carry exact spoken timestamps (startSec & endSec), lock directly to them
     const hasExactTimings = chunks.every(
       (c) => typeof c.startSec === "number" && typeof c.endSec === "number"
     );
@@ -56,7 +58,6 @@ export const KineticSubtitle: React.FC<KineticSubtitleProps> = ({
       }));
     }
 
-    // Fallback: proportional distribution by character length
     const weights = chunks.map((c) => Math.max(6, c.text.replace(/\s+/g, "").length + 4));
     const totalWeight = weights.reduce((acc, w) => acc + w, 0);
 
@@ -116,6 +117,10 @@ export const KineticSubtitle: React.FC<KineticSubtitleProps> = ({
 
   const highlightSet = new Set((activeChunk.highlights ?? []).map(normalizeToken));
   const words = activeChunk.text.trim().split(/\s+/);
+  const activeWordIdx = Math.min(
+    words.length - 1,
+    Math.floor((localFrame / chunkLength) * words.length)
+  );
 
   const containerStyle: React.CSSProperties =
     position === "center"
@@ -154,11 +159,18 @@ export const KineticSubtitle: React.FC<KineticSubtitleProps> = ({
           opacity: Math.min(opacityIn, opacityOut),
           transform: `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`,
           maxWidth: SAFE_ZONE.contentWidth,
-          padding: "8px 14px",
+          padding: "16px 26px",
+          // Soft dark radial readability backing (zero backdrop-filter blur)
+          background:
+            "radial-gradient(ellipse 90% 85% at 50% 50%, rgba(5, 6, 9, 0.78) 0%, rgba(5, 6, 9, 0) 100%)",
         }}
       >
         {words.map((word, idx) => {
           const isHighlighted = highlightSet.has(normalizeToken(word));
+          const isSpokenNow = wordPop && idx === activeWordIdx;
+          const isUpcoming = wordPop && idx > activeWordIdx;
+          const wordScale = isSpokenNow ? 1.06 : 1.0;
+
           return (
             <span
               key={`${word}-${idx}`}
@@ -166,6 +178,8 @@ export const KineticSubtitle: React.FC<KineticSubtitleProps> = ({
                 display: "inline-block",
                 marginRight: idx < words.length - 1 ? "0.28em" : 0,
                 color: isHighlighted ? COLORS.accentHorror : COLORS.textPrimary,
+                opacity: isUpcoming ? 0.82 : 1,
+                transform: `scale(${wordScale})`,
                 textShadow: isHighlighted ? SHADOWS.horrorGlow : SHADOWS.textDark,
               }}
             >

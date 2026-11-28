@@ -1,0 +1,25 @@
+{
+  "episodeId": "ep02",
+  "compositionId": "Ep02PenumpangGerbongTerakhir",
+  "audioSource": "custom-full",
+  "fps": 30,
+  "coldOpenFrames": 60,
+  "deadSilenceFrames": 15,
+  "climaxSplitSec": 82.93,
+  "part1": {
+    "audioFile": "audio/episodes/ep02/narration_part1.mp3",
+    "startFrame": 60,
+    "durationSeconds": 82.93,
+    "durationInFrames": 2488
+  },
+  "deadSilenceStartFrame": 2548,
+  "part2": {
+    "audioFile": "audio/episodes/ep02/narration_part2.mp3",
+    "startFrame": 2563,
+    "durationSeconds": 35.33,
+    "durationInFrames": 1060
+  },
+  "outroTailFrames": 30,
+  "totalDurationInFrames": 3653,
+  "totalDurationSeconds": 121.767
+}

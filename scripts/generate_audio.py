@@ -321,6 +321,7 @@ def ensure_placeholder_sfx(sfx_dir: Path, force: bool = False) -> None:
 
     required = {
         "ambient_dark.mp3",
+        "bgm_horror.mp3",
         "knock.mp3",
         "heartbeat.mp3",
         "riser.mp3",
@@ -328,10 +329,12 @@ def ensure_placeholder_sfx(sfx_dir: Path, force: bool = False) -> None:
         "rain_night.mp3",
         "phone_buzz.mp3",
         "door_creak.mp3",
+        "train_ambience.mp3",
+        "train_brake.mp3",
     }
     present = {p.name for p in sfx_dir.glob("*.mp3")}
     if required.issubset(present) and not force:
-        print("[SFX] All 8 SFX files already present in public/audio/sfx/. Skipping synthesis.")
+        print(f"[SFX] All {len(required)} SFX/BGM files already present in public/audio/sfx/. Skipping synthesis.")
         return
 
     print("[SFX] Ensuring procedural horror placeholder SFX via FFmpeg...")
@@ -456,7 +459,54 @@ def ensure_placeholder_sfx(sfx_dir: Path, force: bool = False) -> None:
             ]
         )
 
-    print("[SFX] All 8 placeholder SFX ready in public/audio/sfx/.")
+    # 9. bgm_horror.mp3 — minimalist dark minor cello drone + sparse eerie piano pulse (24s loopable)
+    p = sfx_dir / "bgm_horror.mp3"
+    if force or not p.exists():
+        run_cmd(
+            [
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i",
+                "aevalsrc='0.22*sin(2*PI*55*t)*(0.7+0.3*sin(2*PI*0.12*t))"
+                "+0.12*sin(2*PI*82.41*t)*(0.6+0.4*sin(2*PI*0.09*t+1))"
+                "+0.16*exp(-2.2*mod(t,4.0))*sin(2*PI*220*mod(t,4.0))*lt(mod(t,4.0),3.2)"
+                "+0.13*exp(-2.5*max(mod(t,8.0)-4.0,0))*sin(2*PI*233.08*max(mod(t,8.0)-4.0,0))*gte(mod(t,8.0),4.0)':s=44100:d=24.0",
+                "-af", "lowpass=f=1200,highpass=f=40,aecho=0.8:0.88:95:0.32,afade=t=in:st=0:d=1.5,afade=t=out:st=22.5:d=1.5,volume=0.9",
+                "-c:a", "libmp3lame", "-b:a", "160k", str(p),
+            ]
+        )
+
+    # 10. train_ambience.mp3 — rhythmic nocturnal commuter train rail clack & low rumble (20s loopable)
+    p = sfx_dir / "train_ambience.mp3"
+    if force or not p.exists():
+        run_cmd(
+            [
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i", "anoisesrc=color=brown:duration=20:amplitude=0.22",
+                "-f", "lavfi", "-i",
+                "aevalsrc='0.45*exp(-24*mod(t,1.15))*sin(2*PI*72*mod(t,1.15))*lt(mod(t,1.15),0.16)"
+                "+0.35*exp(-26*max(mod(t,1.15)-0.18,0))*sin(2*PI*66*max(mod(t,1.15)-0.18,0))*gte(mod(t,1.15),0.18)*lt(mod(t,1.15),0.36)':s=44100:d=20.0",
+                "-filter_complex",
+                "[0:a]lowpass=f=280,highpass=f=45[rumble];"
+                "[1:a]lowpass=f=180,volume=0.8[clack];"
+                "[rumble][clack]amix=inputs=2:normalize=0,afade=t=in:st=0:d=1.0,afade=t=out:st=19.0:d=1.0[out]",
+                "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "160k", str(p),
+            ]
+        )
+
+    # 11. train_brake.mp3 — metallic emergency train brake screech + sub thud (3.2s)
+    p = sfx_dir / "train_brake.mp3"
+    if force or not p.exists():
+        run_cmd(
+            [
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i",
+                "aevalsrc='0.28*exp(-0.9*t)*sin(2*PI*(1650-420*t)*t)+0.16*exp(-1.1*t)*sin(2*PI*(2480-520*t)*t)+0.65*exp(-3.2*t)*sin(2*PI*58*t)':s=44100:d=3.2",
+                "-af", "bandpass=f=1350:width_type=h:w=1400,aecho=0.8:0.75:50:0.25,afade=t=out:st=2.3:d=0.9,volume=1.1",
+                "-c:a", "libmp3lame", "-b:a", "160k", str(p),
+            ]
+        )
+
+    print("[SFX] All 11 placeholder SFX/BGM ready in public/audio/sfx/.")
 
 
 async def generate_episode_audio(
@@ -632,13 +682,15 @@ async def generate_episode_audio(
 
             current_start_frame += scene_duration_frames - transition_after_frames
 
-    total_duration_frames = current_start_frame
+    cold_open_frames = int(story.get("coldOpenFrames", 0))
+    total_duration_frames = cold_open_frames + current_start_frame
 
     timings_payload = {
         "episodeId": episode_id,
         "compositionId": story.get("compositionId", "Ep01KetukanLantaiEmpat"),
         "audioSource": resolved_source,
         "fps": fps,
+        "coldOpenFrames": cold_open_frames,
         "totalDurationInFrames": total_duration_frames,
         "totalDurationSeconds": round(total_duration_frames / fps, 3),
         "scenes": timings_scenes,

@@ -1,0 +1,227 @@
+{
+  "episodeId": "ep02",
+  "compositionId": "Ep02PenumpangGerbongTerakhir",
+  "title": "PENUMPANG GERBONG TERAKHIR",
+  "category": "Riddle Horror • Urban Legend",
+  "fps": 30,
+  "coldOpenFrames": 60,
+  "coldOpen": {
+    "warningLabel": "ATURAN KERETA MALAM",
+    "hookLine": "Jangan pernah balas senyuman di gerbong paling belakang.",
+    "subHint": "Terutama lewat jam 23:40..."
+  },
+  "voice": {
+    "name": "id-ID-GadisNeural",
+    "rate": "-5%",
+    "pitch": "-2Hz",
+    "fxMode": "storyteller"
+  },
+  "scenes": [
+    {
+      "id": "scene-01-hook",
+      "label": "Hook — Kereta Terakhir 23:42",
+      "narration": "Jam sebelas lewat empat puluh dua malam. Hujan deras mengguyur stasiun saat aku lari mengejar kereta terakhir. Karena lelah, aku masuk ke gerbong paling belakang. Gerbong delapan nyaris kosong, hanya ada satu wanita berjaket merah duduk menghadap kaca.",
+      "voiceRate": "-6%",
+      "voicePitch": "-2Hz",
+      "sentencePauseMs": 240,
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "train_ambience.mp3", "delayRatio": 0, "volume": 0.28, "loop": true },
+        { "file": "rain_night.mp3", "delayRatio": 0, "volume": 0.18, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Jam 23:42 malam.", "highlights": ["23:42"] },
+        { "text": "Hujan deras di stasiun", "highlights": [] },
+        { "text": "kereta terakhir.", "highlights": ["terakhir."] },
+        { "text": "Aku masuk ke gerbong", "highlights": [] },
+        { "text": "paling belakang.", "highlights": ["belakang."] },
+        { "text": "Gerbong delapan nyaris kosong,", "highlights": ["kosong,"] },
+        { "text": "hanya wanita berjaket merah", "highlights": ["merah"] },
+        { "text": "duduk menghadap kaca.", "highlights": ["kaca."] }
+      ]
+    },
+    {
+      "id": "scene-02-clue1",
+      "label": "Petunjuk #1 — Jaket Kering di Hujan Deras",
+      "narration": "Lampu gerbong berkedip dua kali. Dari pantulan kaca gelap, aku baru sadar ada yang ganjil. Wanita itu duduk kaku tanpa tas dan tanpa ponsel. Padahal hujan di luar sangat deras... tapi jaket merah dan rambutnya kering sempurna, tak setetes air pun menempel.",
+      "voiceRate": "-5%",
+      "voicePitch": "-2Hz",
+      "sentencePauseMs": 250,
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "clue": { "number": 1, "text": "JAKET & RAMBUT KERING SAAT HUJAN DERAS" },
+      "sfx": [
+        { "file": "train_ambience.mp3", "delayRatio": 0, "volume": 0.26, "loop": true },
+        { "file": "heartbeat.mp3", "delayRatio": 0.48, "volume": 0.45, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Lampu gerbong berkedip", "highlights": ["berkedip"] },
+        { "text": "dua kali.", "highlights": [] },
+        { "text": "Dari pantulan kaca gelap,", "highlights": [] },
+        { "text": "ada yang sangat ganjil.", "highlights": ["ganjil."] },
+        { "text": "Ia duduk kaku", "highlights": ["kaku"] },
+        { "text": "tanpa tas dan ponsel.", "highlights": [] },
+        { "text": "Padahal hujan sangat deras...", "highlights": [] },
+        { "text": "jaket dan rambutnya", "highlights": ["jaket"] },
+        { "text": "kering sempurna.", "highlights": ["kering", "sempurna."] }
+      ]
+    },
+    {
+      "id": "scene-03-chat",
+      "label": "Petunjuk #2 — Pesan Peringatan Gerbong 8",
+      "narration": "Tiba-tiba ponselku bergetar. Pesan dari temanku yang baru turun di stasiun sebelumnya. Bro, kamu masih di gerbong delapan? Pindah sekarang! Tadi petugas bilang gerbong paling belakang itu harusnya dikunci sejak tadi sore.",
+      "voiceRate": "-2%",
+      "voicePitch": "-1Hz",
+      "sentencePauseMs": 220,
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "clue": { "number": 2, "text": "GERBONG 8 HARUSNYA DIKUNCI SEJAK SORE" },
+      "sfx": [
+        { "file": "train_ambience.mp3", "delayRatio": 0, "volume": 0.22, "loop": true },
+        { "file": "phone_buzz.mp3", "delayRatio": 0.06, "volume": 0.9, "loop": false },
+        { "file": "heartbeat.mp3", "delayRatio": 0.3, "volume": 0.58, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Ponselku tiba-tiba bergetar.", "highlights": ["bergetar."] },
+        { "text": "Pesan dari temanku:", "highlights": [] },
+        { "text": "\"Masih di gerbong delapan?\"", "highlights": ["delapan?\""] },
+        { "text": "\"Pindah sekarang!\"", "highlights": ["sekarang!\""] },
+        { "text": "\"Petugas bilang gerbong itu\"", "highlights": [] },
+        { "text": "\"harusnya dikunci sejak sore.\"", "highlights": ["dikunci"] }
+      ]
+    },
+    {
+      "id": "scene-04-locked-door",
+      "label": "Pintu Terkunci & Penumpang Menghilang",
+      "narration": "Tanpa pikir panjang aku berlari ke pintu penghubung gerbong tujuh. Kutarik gagangnya sekuat tenaga... tapi macet dan terkunci mati. Saat aku menoleh balik ke dalam gerbong, kursi wanita berjaket merah itu sudah kosong melompong.",
+      "voiceRate": "-2%",
+      "voicePitch": "-1Hz",
+      "sentencePauseMs": 230,
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "train_ambience.mp3", "delayRatio": 0, "volume": 0.24, "loop": true },
+        { "file": "door_creak.mp3", "delayRatio": 0.34, "volume": 0.78, "loop": false },
+        { "file": "heartbeat.mp3", "delayRatio": 0, "volume": 0.64, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Aku lari ke pintu", "highlights": [] },
+        { "text": "penghubung gerbong tujuh.", "highlights": [] },
+        { "text": "Kutarik sekuat tenaga...", "highlights": ["tenaga..."] },
+        { "text": "macet dan terkunci mati.", "highlights": ["terkunci", "mati."] },
+        { "text": "Saat kumenoleh balik,", "highlights": [] },
+        { "text": "kursi wanita berjaket merah", "highlights": ["merah"] },
+        { "text": "sudah kosong melompong.", "highlights": ["kosong"] }
+      ]
+    },
+    {
+      "id": "scene-05-blackout",
+      "label": "Rem Darurat & Lampu Padam",
+      "narration": "Seketika rem kereta berdecit tajam. Kereta berhenti mendadak di tengah terowongan gelap, bukan di stasiun. Semua lampu neon padam total... hanya menyisakan cahaya lampu darurat merah yang berkedip pelan.",
+      "voiceRate": "-5%",
+      "voicePitch": "-2Hz",
+      "sentencePauseMs": 260,
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 15,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "train_brake.mp3", "delayRatio": 0.04, "volume": 0.85, "loop": false },
+        { "file": "ambient_dark.mp3", "delayRatio": 0.25, "volume": 0.28, "loop": true },
+        { "file": "heartbeat.mp3", "delayRatio": 0.35, "volume": 0.68, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Rem kereta berdecit tajam.", "highlights": ["berdecit"] },
+        { "text": "Berhenti mendadak di tengah", "highlights": ["mendadak"] },
+        { "text": "terowongan gelap.", "highlights": ["gelap."] },
+        { "text": "Semua lampu padam total...", "highlights": ["padam", "total..."] },
+        { "text": "hanya lampu darurat merah", "highlights": ["merah"] },
+        { "text": "berkedip pelan.", "highlights": [] }
+      ]
+    },
+    {
+      "id": "scene-06-reflection",
+      "label": "Escalation — Tiket Tahun 1998",
+      "narration": "Dari ujung gerbong terdengar langkah sepatu basah mendekat pelan, padahal lantai kering. Di kaca pintu darurat depan wajahku, muncul pantulan wanita itu tersenyum sangat lebar... sambil mengangkat tiket kertas lusuh bertuliskan tahun 1998.",
+      "voiceRate": "-8%",
+      "voicePitch": "-3Hz",
+      "sentencePauseMs": 290,
+      "cameraMode": "slow-zoom-in",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 12,
+      "transitionAfterFrames": 0,
+      "clue": { "number": 3, "text": "TIKET KERTAS LUSUH TAHUN 1998" },
+      "sfx": [
+        { "file": "heartbeat.mp3", "delayRatio": 0, "volume": 0.74, "loop": true },
+        { "file": "riser.mp3", "delayRatio": 0.42, "volume": 0.84, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Terdengar langkah sepatu basah", "highlights": ["basah"] },
+        { "text": "mendekat pelan.", "highlights": [] },
+        { "text": "Di kaca depan wajahku,", "highlights": [] },
+        { "text": "pantulan wanita itu", "highlights": ["pantulan"] },
+        { "text": "tersenyum sangat lebar...", "highlights": ["tersenyum", "lebar..."] },
+        { "text": "mengangkat tiket lusuh", "highlights": ["tiket"] },
+        { "text": "bertuliskan tahun 1998.", "highlights": ["1998."] }
+      ]
+    },
+    {
+      "id": "scene-07-climax",
+      "label": "Klimaks — Kamu Turun di Sini (Twist)",
+      "narration": "Di kaca jendela muncul tulisan merah: KAMU TURUN DI SINI. Pintu kereta otomatis terbuka ke kegelapan terowongan. Saat kulirik layar ponselku, jam tidak lagi menunjukkan 23:55... melainkan kembali ke 23:42. Dan dari pantulan layar, seseorang sudah duduk tepat di sampingku sejak awal.",
+      "voiceRate": "-6%",
+      "voicePitch": "-2Hz",
+      "sentencePauseMs": 300,
+      "cameraMode": "climax-shake",
+      "deadSilenceFrames": 15,
+      "tailPaddingFrames": 24,
+      "transitionAfterFrames": 15,
+      "sfx": [
+        { "file": "horror_boom.mp3", "delayRatio": 0.08, "volume": 0.95, "loop": false },
+        { "file": "door_creak.mp3", "delayRatio": 0.28, "volume": 0.65, "loop": false }
+      ],
+      "subtitles": [
+        { "text": "Muncul tulisan merah:", "highlights": ["merah:"] },
+        { "text": "\"KAMU TURUN DI SINI\".", "highlights": ["\"KAMU", "TURUN", "SINI\"."] },
+        { "text": "Pintu terbuka ke kegelapan.", "highlights": ["kegelapan."] },
+        { "text": "Jam di ponselku bukan 23:55...", "highlights": [] },
+        { "text": "melainkan kembali ke 23:42.", "highlights": ["23:42."] },
+        { "text": "Dari pantulan layar,", "highlights": ["pantulan"] },
+        { "text": "seseorang sudah di sampingku", "highlights": ["sampingku"] },
+        { "text": "sejak awal.", "highlights": ["awal."] }
+      ]
+    },
+    {
+      "id": "scene-08-cta",
+      "label": "Penutup — Teori A/B/C (Riddle CTA)",
+      "narration": "Menurutmu, apa yang sebenarnya terjadi di gerbong delapan malam itu? Pilih teorimu: A, B, atau C di kolom komentar... dan hati-hati kalau naik kereta terakhir malam ini.",
+      "voiceRate": "-8%",
+      "voicePitch": "-3Hz",
+      "sentencePauseMs": 280,
+      "cameraMode": "slow-zoom-out",
+      "deadSilenceFrames": 0,
+      "tailPaddingFrames": 36,
+      "transitionAfterFrames": 0,
+      "sfx": [
+        { "file": "ambient_dark.mp3", "delayRatio": 0, "volume": 0.22, "loop": true }
+      ],
+      "subtitles": [
+        { "text": "Apa yang sebenarnya terjadi", "highlights": [] },
+        { "text": "di gerbong delapan?", "highlights": ["delapan?"] },
+        { "text": "Pilih A, B, atau C", "highlights": ["A,", "B,", "C"] },
+        { "text": "di kolom komentar...", "highlights": ["komentar..."] },
+        { "text": "hati-hati di kereta terakhir", "highlights": ["terakhir"] },
+        { "text": "malam ini.", "highlights": ["ini."] }
+      ]
+    }
+  ]
+}
