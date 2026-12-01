@@ -8,3 +8,6 @@ out
 
 # Ignore large raw custom WAV masters (processed scene MP3s remain tracked for cloud render)
 public/audio/episodes/*/custom/*.wav
+
+# Raw high-res source images before WebP optimization
+public/images/ep*/raw/

@@ -1,8 +1,9 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { AtmosphereOverlay } from "./AtmosphereOverlay";
 import { GlassWindowForegroundFrame } from "../layers/Ep02CinematicShots";
 import { CctvMonitorBezelFG } from "../layers/Ep03CinematicShots";
+import { PaperCutPineFoliageFG, VellumMistLayer } from "../layers/Ep04DioramaShots";
 import { FogOverlay } from "../layers/FogOverlay";
 import { RaincoatGhostCharacter } from "../layers/RaincoatGhostCharacter";
 import { ShadowFaceLayer } from "../layers/ShadowFaceLayer";
@@ -11,7 +12,7 @@ import { WindowCurtainLayer } from "../layers/WindowCurtainLayer";
 import { COLORS, FONTS, SAFE_ZONE, SHADOWS } from "../../design/theme";
 
 export type EpisodeThumbnailProps = {
-  readonly episode: "ep01" | "ep02" | "ep03";
+  readonly episode: "ep01" | "ep02" | "ep03" | "ep04";
   readonly badge: string;
   readonly titleLine1: string;
   readonly titleLine2: string;
@@ -73,7 +74,7 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
             />
           </div>
         </>
-      ) : (
+      ) : episode === "ep03" ? (
         <>
           <FogOverlay opacity={0.5} speed={0} tintColor="#162336" />
           <div style={{ position: "absolute", inset: 0, transform: "translate3d(-24px, 115px, 0) scale(1.04)" }}>
@@ -108,6 +109,16 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
           >
             ✗ CAM 01: OFFLINE
           </div>
+        </>
+      ) : (
+        <>
+          {/* Episode 04: Tactile Paper-Cut Folklore Diorama Cover */}
+          <Img
+            src={staticFile("images/ep04/scene04_empty_trail.webp")}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 50%" }}
+          />
+          <VellumMistLayer opacity={0.48} speed={0} />
+          <PaperCutPineFoliageFG intensity={0} />
         </>
       )}
 
