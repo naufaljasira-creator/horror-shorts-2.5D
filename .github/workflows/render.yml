@@ -6,9 +6,10 @@ on:
       composition_id:
         description: "Remotion Composition ID to render"
         required: true
-        default: "Ep04SemeruPart1"
+        default: "Ep05SemeruPart2"
         type: choice
         options:
+          - "Ep05SemeruPart2"
           - "Ep04SemeruPart1"
           - "Ep03RekamanCctvShiftMalam"
           - "Ep02PenumpangGerbongTerakhir"

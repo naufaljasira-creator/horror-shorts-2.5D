@@ -12,7 +12,7 @@ import { WindowCurtainLayer } from "../layers/WindowCurtainLayer";
 import { COLORS, FONTS, SAFE_ZONE, SHADOWS } from "../../design/theme";
 
 export type EpisodeThumbnailProps = {
-  readonly episode: "ep01" | "ep02" | "ep03" | "ep04";
+  readonly episode: "ep01" | "ep02" | "ep03" | "ep04" | "ep05";
   readonly badge: string;
   readonly titleLine1: string;
   readonly titleLine2: string;
@@ -110,7 +110,7 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
             ✗ CAM 01: OFFLINE
           </div>
         </>
-      ) : (
+      ) : episode === "ep04" ? (
         <>
           {/* Episode 04: Tactile Paper-Cut Folklore Diorama Cover */}
           <Img
@@ -118,6 +118,16 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
             style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 50%" }}
           />
           <VellumMistLayer opacity={0.48} speed={0} />
+          <PaperCutPineFoliageFG intensity={0} />
+        </>
+      ) : (
+        <>
+          {/* Episode 05: Semeru Part 2 SAR Search Diorama Cover */}
+          <Img
+            src={staticFile("images/ep05/bg_sar_search.webp")}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 50%" }}
+          />
+          <VellumMistLayer opacity={0.44} speed={0} />
           <PaperCutPineFoliageFG intensity={0} />
         </>
       )}

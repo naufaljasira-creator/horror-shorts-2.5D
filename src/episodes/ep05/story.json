@@ -1,0 +1,13 @@
+{
+  "episodeId": "ep05",
+  "compositionId": "Ep05SemeruPart2",
+  "title": "HILANG DI DEKAPAN SEMERU",
+  "subtitle": "PART 2 \u2022 PENCARIAN DI KABUT KALIMATI",
+  "category": "Carita Harita \u2022 Kisah Nyata Pendakian",
+  "fps": 30,
+  "coldOpen": {
+    "warningLabel": "CARITA HARITA \u2022 PART 2",
+    "hookLine": "Berminggu-minggu Tim SAR menyisir Semeru... tak satu pun jejak ditemukan.",
+    "subHint": "Hingga suara langkah berhenti tepat di depan tenda..."
+  }
+}

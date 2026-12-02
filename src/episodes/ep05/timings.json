@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "coldOpenFrames": 60,
+  "climaxSplitSec": 83.25,
+  "deadSilenceFrames": 15,
+  "deadSilenceStartFrame": 2558,
+  "outroTailFrames": 36,
+  "totalFrames": 3793,
+  "totalDurationSec": 126.433,
+  "part1": {
+    "audioFile": "audio/episodes/ep05/narration_part1.mp3",
+    "startFrame": 60,
+    "durationSec": 83.25
+  },
+  "part2": {
+    "audioFile": "audio/episodes/ep05/narration_part2.mp3",
+    "startFrame": 2573,
+    "durationSec": 39.46
+  }
+}
