@@ -4,6 +4,8 @@ import { AtmosphereOverlay } from "./AtmosphereOverlay";
 import { GlassWindowForegroundFrame } from "../layers/Ep02CinematicShots";
 import { CctvMonitorBezelFG } from "../layers/Ep03CinematicShots";
 import { PaperCutPineFoliageFG, VellumMistLayer } from "../layers/Ep04DioramaShots";
+import { ArticulatedWayangPuppet, SweepingSearchlightLayer } from "../layers/Ep05LivingDiorama";
+import { CandleFlickerLayer, SmoothWayangPuppet } from "../layers/Ep06LivingDiorama";
 import { FogOverlay } from "../layers/FogOverlay";
 import { RaincoatGhostCharacter } from "../layers/RaincoatGhostCharacter";
 import { ShadowFaceLayer } from "../layers/ShadowFaceLayer";
@@ -12,7 +14,7 @@ import { WindowCurtainLayer } from "../layers/WindowCurtainLayer";
 import { COLORS, FONTS, SAFE_ZONE, SHADOWS } from "../../design/theme";
 
 export type EpisodeThumbnailProps = {
-  readonly episode: "ep01" | "ep02" | "ep03" | "ep04" | "ep05";
+  readonly episode: "ep01" | "ep02" | "ep03" | "ep04" | "ep05" | "ep06";
   readonly badge: string;
   readonly titleLine1: string;
   readonly titleLine2: string;
@@ -120,15 +122,62 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
           <VellumMistLayer opacity={0.48} speed={0} />
           <PaperCutPineFoliageFG intensity={0} />
         </>
-      ) : (
+      ) : episode === "ep05" ? (
         <>
-          {/* Episode 05: Semeru Part 2 SAR Search Diorama Cover */}
+          {/* Episode 05: Semeru Part 2 SAR Search Diorama Cover with Tim SAR & Warga Lokal */}
           <Img
             src={staticFile("images/ep05/bg_sar_search.webp")}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 50%" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%" }}
           />
-          <VellumMistLayer opacity={0.44} speed={0} />
+          <SweepingSearchlightLayer />
+          <ArticulatedWayangPuppet
+            src="images/ep05/char_sar.webp"
+            motion="stand-dread"
+            startX={345}
+            startY={1760}
+            height={740}
+            withFlashlight={true}
+            durationFrames={1}
+          />
+          <ArticulatedWayangPuppet
+            src="images/ep05/char_warga.webp"
+            motion="stand-dread"
+            startX={755}
+            startY={1775}
+            height={720}
+            flipX={true}
+            withLanternGlow={true}
+            durationFrames={1}
+          />
+          <VellumMistLayer opacity={0.34} speed={0} />
           <PaperCutPineFoliageFG intensity={0} />
+        </>
+      ) : (
+        <>
+          {/* Episode 06: Semeru Part 3 Finale — Jelangkung Ritual & Spirit Cover (Clean, Zero Bottom Caption) */}
+          <Img
+            src={staticFile("images/ep06/bg06_jelangkung_altar.webp")}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%" }}
+          />
+          <CandleFlickerLayer x={540} y={1360} radius={420} />
+          <SmoothWayangPuppet
+            src="images/ep06/char_daing_spirit.webp"
+            motion="spirit-farewell"
+            startX={540}
+            startY={1320}
+            height={680}
+            baseOpacity={0.36}
+            durationFrames={1}
+          />
+          <SmoothWayangPuppet
+            src="images/ep06/char_jelangkung.webp"
+            motion="sit-grief"
+            startX={540}
+            startY={1770}
+            height={680}
+            durationFrames={1}
+          />
+          <VellumMistLayer opacity={0.36} speed={0} />
         </>
       )}
 
@@ -188,26 +237,28 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
         </h1>
       </div>
 
-      {/* Symmetrical Bottom Curiosity Teaser inside Safe-Zone */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: SAFE_ZONE.bottom - 10,
-          left: 60,
-          right: 60,
-          textAlign: "center",
-          fontFamily: FONTS.subtitle,
-          fontSize: 44,
-          fontWeight: 800,
-          color: COLORS.textPrimary,
-          textShadow: SHADOWS.textDark,
-          padding: "18px 26px",
-          background:
-            "radial-gradient(ellipse 92% 88% at 50% 50%, rgba(5, 6, 9, 0.9) 0%, rgba(5, 6, 9, 0) 100%)",
-        }}
-      >
-        {teaserLine}
-      </div>
+      {/* Symmetrical Bottom Curiosity Teaser inside Safe-Zone (optional) */}
+      {teaserLine.trim().length > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: SAFE_ZONE.bottom - 10,
+            left: 60,
+            right: 60,
+            textAlign: "center",
+            fontFamily: FONTS.subtitle,
+            fontSize: 44,
+            fontWeight: 800,
+            color: COLORS.textPrimary,
+            textShadow: SHADOWS.textDark,
+            padding: "18px 26px",
+            background:
+              "radial-gradient(ellipse 92% 88% at 50% 50%, rgba(5, 6, 9, 0.9) 0%, rgba(5, 6, 9, 0) 100%)",
+          }}
+        >
+          {teaserLine}
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

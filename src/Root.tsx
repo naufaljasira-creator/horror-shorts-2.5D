@@ -12,6 +12,8 @@ import { Ep04SemeruPart1 } from "./episodes/ep04/Ep04SemeruPart1";
 import ep04Timings from "./episodes/ep04/timings.json";
 import { Ep05SemeruPart2 } from "./episodes/ep05/Ep05SemeruPart2";
 import ep05Timings from "./episodes/ep05/timings.json";
+import { Ep06SemeruPart3 } from "./episodes/ep06/Ep06SemeruPart3";
+import ep06Timings from "./episodes/ep06/timings.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -53,6 +55,14 @@ export const RemotionRoot: React.FC = () => {
           id="Ep05SemeruPart2"
           component={Ep05SemeruPart2}
           durationInFrames={ep05Timings.totalFrames}
+          fps={VIDEO_CONFIG.fps}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+        />
+        <Composition
+          id="Ep06SemeruPart3"
+          component={Ep06SemeruPart3}
+          durationInFrames={ep06Timings.totalFrames}
           fps={VIDEO_CONFIG.fps}
           width={VIDEO_CONFIG.width}
           height={VIDEO_CONFIG.height}
@@ -122,7 +132,20 @@ export const RemotionRoot: React.FC = () => {
             badge: "CARITA HARITA • PART 2",
             titleLine1: "PENCARIAN DI KABUT",
             titleLine2: "KALIMATI",
-            teaserLine: "Langkah berat berhenti tepat di luar tenda...",
+            teaserLine: "",
+          }}
+        />
+        <Still
+          id="Ep06Thumbnail"
+          component={EpisodeThumbnail}
+          width={VIDEO_CONFIG.width}
+          height={VIDEO_CONFIG.height}
+          defaultProps={{
+            episode: "ep06",
+            badge: "CARITA HARITA • TAMAT",
+            titleLine1: "JAWABAN DI LUAR",
+            titleLine2: "NALAR",
+            teaserLine: "",
           }}
         />
       </Folder>
